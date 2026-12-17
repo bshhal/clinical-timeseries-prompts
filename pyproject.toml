@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinical-timeseries-prompts"
+version = "0.1.0"
+description = "Compare numerical, caption, and soft-prompt representations for clinical time-series classification"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["time-series", "pytorch", "multimodal-learning", "clinical-nlp", "model-evaluation"]
+requires-python = ">=3.11,<3.14"
+dependencies = ["torch==2.9.1", "transformers==4.57.6", "sentencepiece==0.2.1"]
+
+[project.optional-dependencies]
+test = ["pytest==9.0.2"]
+
+[project.scripts]
+clinical-timeseries-prompts = "clinical_timeseries_prompts.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["clinical_timeseries_prompts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
